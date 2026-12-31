@@ -4,7 +4,7 @@ A multilingual, multi-text reading and research chatbot for exploring primary te
 
 ## Current status
 
-This repository contains the first interactive prototype. It demonstrates the reading/chat experience with a small, clearly labelled sample corpus. It is **not** a complete religious-text corpus and does not yet connect to a production AI model or database.
+This repository contains the first interactive prototype with a live connection to the existing MOSHARROF Cloudflare AI Worker. It demonstrates the reading/chat experience with a small, clearly labelled sample catalogue. It is **not** a complete religious-text corpus and does not yet have retrieval access to verified full texts or approved translations.
 
 ## Principles
 
@@ -17,7 +17,7 @@ This repository contains the first interactive prototype. It demonstrates the re
 
 ## Run locally
 
-Open `index.html` in a modern browser. No build step or external dependency is required for this prototype.
+Open `index.html` in a modern browser. No build step or external dependency is required. The AI chat requires network access to the MOSHARROF Worker; the provider API keys remain server-side.
 
 ## Planned modules
 
@@ -25,7 +25,7 @@ Open `index.html` in a modern browser. No build step or external dependency is r
 2. Original-text reader
 3. Translation workspace and review queue
 4. Search, concordance, and linguistic analysis
-5. Evidence-aware chatbot
+5. Live AI chatbot (general model; corpus-grounded retrieval is a later phase)
 6. Summaries and key-point extraction
 7. Provenance, licensing, and audit trail
 
