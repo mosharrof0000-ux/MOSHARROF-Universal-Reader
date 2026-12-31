@@ -29,7 +29,9 @@ The hierarchy must be flexible: not every tradition uses the same chapter/verse 
 7. Record feedback and review proposals without overwriting source records.
 
 ## Current implementation
-The first UI prototype is static HTML/CSS/JavaScript with a small hand-authored demo catalogue. Its answer engine is local keyword routing, not an LLM. No full sacred-text corpus, translation, backend, database, authentication, or external AI API is included yet.
+The UI is static HTML/CSS/JavaScript with a small hand-authored demo catalogue. Chat requests are sent to the existing MOSHARROF Cloudflare Worker at `/chat`; the Worker currently routes through Gemini, Cloudflare Workers AI, Groq, and OpenRouter fallbacks. The browser checks `/health` for provider availability. Provider secrets remain in Worker environment secrets.
 
-## Planned integration
-Use a backend adapter for model providers and a retrieval service. Secrets must remain server-side. Do not put provider API keys in browser JavaScript. The adapter must support provider replacement without changing the reader UI.
+This is a general-model connection, not corpus-grounded retrieval. No full sacred-text corpus, approved translation edition, or production database is connected yet. The UI instructs the model not to invent exact quotations or claim it has retrieved verified text.
+
+## Next integration phase
+Add a versioned source corpus, translation editions, search/retrieval service, and citation payloads. The backend adapter must support provider replacement without changing the reader UI. Never put provider API keys in browser JavaScript.
